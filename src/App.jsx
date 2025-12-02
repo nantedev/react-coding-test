@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Tab } from "./Tab";
 
 const App = () => {
 
@@ -19,34 +19,7 @@ const App = () => {
     },
   ]
 
-  const [ value, setValue ] = useState("HTML");
-
-
-  return (
-    <>
-    <div className="button-container">
-      {items.map((item) => (
-        <button 
-        key={item.id} 
-        className={["button", item.id === value && "button-selected"]
-          .filter(Boolean)
-          .join(" ")
-        } 
-        onClick={() => setValue(item.id)}
-        >{item.label}
-        </button>
-      )
-    )
-  }
-    </div>
-      {items.map((item) => (
-      <div key={item.id} hidden={item.id !== value}>
-        <p>{item.content}</p>
-      </div>
-      )
-    )}
-     </>
-  )
+  return  <Tab items={items}/>
   
 }
 
